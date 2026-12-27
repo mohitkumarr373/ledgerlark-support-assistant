@@ -1,0 +1,64 @@
+[sources]
+paths = ["data/articles"]
+
+[ingest]
+chunk_max_words = 120
+stale_after_days = 540
+
+[access]
+default_role = "customer"
+roles = ["customer", "support", "manager"]
+
+[access.audiences]
+"customers" = ["customer", "support", "manager"]
+"public" = ["customer", "support", "manager"]
+"staff only" = ["support", "manager"]
+"managers only" = ["manager"]
+
+[access.tokens]
+"demo-customer" = { user_id = "cust_demo", role = "customer" }
+"demo-support" = { user_id = "agent_demo", role = "support" }
+"demo-manager" = { user_id = "mgr_demo", role = "manager" }
+
+[conflicts]
+auto_supersede = true
+min_similarity = 0.30
+min_age_gap_days = 180
+
+[retrieval]
+top_k = 4
+candidates = 12
+rrf_k = 60
+min_confidence = 0.50
+max_attempts = 3
+
+[policy]
+intent_check = "auto"
+model_effort = "low"
+example_threshold = 0.35
+example_margin = 0.05
+
+[conversation]
+history_turns = 6
+
+[engine]
+default = "offline"
+claude_model = "claude-opus-5-6"
+claude_effort = "medium"
+claude_fallbacks = true
+gemini_model = "gemini-3.1-flash-lite"
+gemini_effort = "medium"
+gemini_per_minute = 8
+gemini_retries = 6
+max_draft_attempts = 2
+
+[leak]
+extra_terms = ["goodwill", "support manager", "shared list"]
+
+[pricing]
+"claude-opus-5-6" = { input = 4.0, output = 20.0 }
+"claude-sonnet-5-6" = { input = 2.0, output = 10.0 }
+"claude-haiku-5-5" = { input = 0.10, output = 0.50 }
+"gemini-3.5-flash" = { input = 0.0, output = 0.0, free_tier = true }
+"gemini-3.1-flash-lite" = { input = 0.0, output = 0.0, free_tier = true }
+"gemini-2.5-flash" = { input = 0.0, output = 0.0, free_tier = true }

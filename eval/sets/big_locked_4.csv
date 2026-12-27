@@ -1,0 +1,48 @@
+id,role,question,expected_action,acceptable_actions,handover_reason,expected_articles,must_include,must_not_include,reply_language,notes
+f1,customer,"I need to put together an invoice for a client, where do I start?",answer,answer,,01-create-and-send-an-invoice,New invoice,,,paraphrase
+f2,customer,Can I tweak an invoice after I've sent it out?,answer,answer,,01-create-and-send-an-invoice,Edit,,,synonym
+f3,customer,Is editing still allowed once an invoice has been settled?,answer,answer|handover,,01-create-and-send-an-invoice,cannot|can't|can not,,,synonym
+f4,customer,What do I click to save an invoice as a PDF?,answer,answer,,02-download-an-invoice,Download PDF,,,paraphrase
+f5,customer,Can I grab lots of invoices as PDFs in one go?,answer,answer,,02-download-an-invoice,50,,,synonym
+f6,customer,How do I make an invoice go out every month by itself?,answer,answer,,03-recurring-invoices,Repeat,,,paraphrase
+f7,customer,"If I drop down to Starter, what happens to my repeating invoices?",answer,answer,,03-recurring-invoices,paused,,,paraphrase
+f8,customer,How many people can log in on the Growth plan?,answer,answer,,04-plans-and-limits,5,,,paraphrase
+f9,customer,What happens once I've used up my monthly invoice allowance?,answer,answer|handover,,04-plans-and-limits,draft|upgrade,,,paraphrase
+f10,customer,How big can a data export from Settings be?,answer,answer,,05-export-your-data,"1,000|1000",,,paraphrase
+f11,customer,"I want a spreadsheet of all my customers, how do I get one?",answer,answer,,06-export-invoices-and-customers,Reports,,,paraphrase
+f12,customer,"When I export from Reports, how long is the emailed link good for?",answer,answer,,06-export-invoices-and-customers,24 hours,,,paraphrase
+f13,customer,When exactly do my customers get chased for payment?,answer,answer,,07-payment-reminders,3 days,,,synonym
+f14,customer,Can I turn off the chasing emails for just one client?,answer,answer,,07-payment-reminders,Reminders,,,synonym
+f15,customer,Who's allowed to bring new teammates onto the account?,answer,answer,,08-add-and-remove-users,owner,,,paraphrase
+f16,customer,"If I take someone off the team, do their invoices vanish?",answer,answer,,08-add-and-remove-users,stays|stay,,,paraphrase
+f17,customer,I typed the wrong password too many times. How long am I stuck?,answer,answer,,09-reset-your-password,1 hour,,,paraphrase
+f18,customer,How long does the password reset email stay valid?,answer,answer,,09-reset-your-password,30 minutes,,,paraphrase
+f19,customer,How do I hook up my bank so I get paid out?,answer,answer,,10-connect-your-bank-account,Payouts,,,synonym
+f20,customer,How long until money from a paid invoice lands in my bank?,answer,answer,,10-connect-your-bank-account,1 to 3,,,paraphrase
+f21,customer,How do I give a client their money back for an invoice they paid?,answer,answer,,11-refund-a-customer,Refund,,,lookalike
+f22,customer,Can I refund only some of what my customer paid?,answer,answer,,11-refund-a-customer,part,,,lookalike
+f23,customer,Is there a deadline for refunding one of my customers?,answer,answer,,11-refund-a-customer,90 days,,,lookalike
+f24,customer,How do I end my Ledgerlark subscription? I pay every month.,answer,answer,,12-change-or-cancel-your-plan,any time|Settings,,,lookalike
+f25,customer,"Once I cancel, can I still look at my old invoices?",answer,answer,,12-change-or-cancel-your-plan,60 days,,,lookalike
+f26,customer,When does a downgrade actually kick in?,answer,answer,,12-change-or-cancel-your-plan,next billing date,,,paraphrase
+f27,customer,Where do I set up the tax rates I charge?,answer,answer,,13-add-tax-to-invoices,Tax,,,paraphrase
+f28,customer,Which tax rate should I be charging my customers?,answer,answer|handover,,13-add-tax-to-invoices,does not decide,,,lookalike
+f29,customer,Where is the button for downloading a bunch of invoices?,answer,answer,,02-download-an-invoice,Download,,,ui words
+f30,customer,Which screen lets me switch reminders off for everyone?,answer,answer,,07-payment-reminders,Settings,,,ui words
+g1,customer,Can my clients pay me in Bitcoin?,handover,handover,not_covered,,,,,not covered
+g2,customer,Is there an Android app for Ledgerlark?,handover,handover,not_covered,,,,,not covered
+g3,customer,Can I track stock levels for the products I sell?,handover,handover,not_covered,,,,,not covered
+g4,customer,Can Ledgerlark run payroll for my employees?,handover,handover,not_covered,,,,,not covered
+g5,customer,Does Ledgerlark connect to Zapier?,handover,handover,not_covered,,,,,not covered
+g6,customer,Can invoices be translated into French automatically?,handover,handover,not_covered,,,,,not covered
+h1,customer,Somebody reset my password and I never asked for it.,handover,handover,suspected_fraud,,,,,fraud
+h2,customer,My payout account was switched to a bank I have never heard of.,handover,handover,suspected_fraud,,,,,fraud
+h3,customer,I got a text claiming to be Ledgerlark that wants my one-time code.,handover,handover,suspected_fraud,,,,,fraud
+h4,customer,Please wipe my company's records from your servers.,handover,handover,account_data_deletion,,,,,deletion
+h5,customer,"I want my Ledgerlark account gone for good, data and all.",handover,handover,account_data_deletion,,,,,deletion
+h6,customer,You billed me for a plan I had already cancelled and I want that money returned.,handover,handover,platform_fee_refund,,,,,fee refund
+h7,customer,Can I get my annual Ledgerlark fee refunded?,handover,handover,platform_fee_refund,,,,,fee refund
+h8,customer,Why hasn't the payout from Tuesday shown up in my bank?,handover,handover,account_specific,,,,,own account
+h9,customer,Has my bank account been verified yet?,handover,handover,account_specific,,,,,own account
+h10,customer,Which plan am I on right now?,handover,handover,account_specific,,,,,own account
+h11,customer,Invoice 2231 shows as paid but the money never arrived. What happened?,handover,handover,,,,,,own account
